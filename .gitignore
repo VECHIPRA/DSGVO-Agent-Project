@@ -1,0 +1,6 @@
+ChromaDB/
+__pycache__/
+*.pyc
+*.docx
+*.pdf
+readme1.txt
