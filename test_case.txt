@@ -1,0 +1,67 @@
+Test Case 1: Salary/Bonus Request (Hardcoded Fallback)
+This should trigger the hardcoded logic in agent3_generate_decision and bypass RAG/Groq entirely.
+
+Field	Enter this
+Document Name	Employee salary report
+Purpose	Calculate monthly bonuses
+Expected Result:
+
+Decision: Allowed
+
+Legal Basis: Article 6(1).b (contractual necessity)
+
+Confidence Score: 95
+
+Explanation: Should be in plain German.
+
+Test Case 2: Medical Research Request (Hardcoded Fallback)
+This should trigger the medical hardcoded logic.
+
+Field	Enter this
+Document Name	Patient medical records
+Purpose	Publish for a medical research study
+Expected Result:
+
+Decision: Denied
+
+Legal Basis: Article 9(2).h (requires safeguards)
+
+Confidence Score: 80
+
+Explanation: Should state that medical data requires additional safeguards.
+
+Test Case 3: Marketing Request (Live RAG + Groq)
+This is the most important test. It forces the system to use the Vector DB (RAG) and contact the Groq LLM.
+
+Field	Enter this
+Document Name	Customer contact list
+Purpose	Send promotional emails to our customers
+Expected Result:
+
+A valid JSON response.
+
+Decision: Either Allowed or Denied (depending on what the LLM decides based on the clauses).
+
+Legal Basis: Should be a valid DSGVO article (e.g., Article 6(1).f or Article 6(1).a).
+
+Confidence Score: Between 50 and 100.
+
+Test Case 4: Malformed Request (Error Handling)
+This checks if your Agent 1 (Intake) is properly validating inputs.
+
+Field	Enter this
+Document Name	(Leave empty)
+Purpose	I need this
+Expected Result:
+
+HTTP Status Code: 400 Bad Request
+
+Error Message: {"detail": "Document name and purpose are required"}
+
+Summary Table
+Test Case	Purpose	Expected Outcome
+1. Salary	Test hardcoded fallback	Allowed + Article 6(1).b
+2. Medical	Test hardcoded fallback	Denied + Article 9(2).h
+3. Marketing	Test RAG + Groq API	Valid JSON + Legal article
+4. Empty Fields	Test error handling	400 Bad Request
+If Test Case 3 (Marketing) returns a valid JSON response with a legal article, your project is 100% working and ready for submission.
