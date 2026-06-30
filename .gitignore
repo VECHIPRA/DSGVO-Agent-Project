@@ -10,3 +10,4 @@ readme1.txt
 *_v2.py
 test_case.txt
 *.docx
+Backend/__pycache__/
