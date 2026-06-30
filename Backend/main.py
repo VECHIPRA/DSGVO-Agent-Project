@@ -8,18 +8,25 @@ import json
 import re
 import os
 from dotenv import load_dotenv
+from pathlib import Path
 
 #load_dotenv()  # Load variables from .env file
-load_dotenv(r"D:\Aruna\TU Clausthal\Summer Semester 2026\9_From Transformers to LLMs - Foundations of Generative AI\Project - Agent based DSGVO Assistance\Backend\.env")
-print(f"[DEBUG] GROQ_API_KEY loaded: {os.getenv('GROQ_API_KEY')}")
+#load_dotenv(r"D:\Aruna\TU Clausthal\Summer Semester 2026\9_From Transformers to LLMs - Foundations of Generative AI\Project - Agent based DSGVO Assistance\Backend\.env")
+#print(f"[DEBUG] GROQ_API_KEY loaded: {os.getenv('GROQ_API_KEY')}")
 
+# This automatically finds the folder where main.py lives, and looks for .env right next to it
+load_dotenv(Path(__file__).parent / ".env")
 app = FastAPI()
 
 # --------------------------------------------------
 # PATHS
 # --------------------------------------------------
-persist_path = r"D:\Aruna\TU Clausthal\Summer Semester 2026\9_From Transformers to LLMs - Foundations of Generative AI\Project - Agent based DSGVO Assistance\ChromaDB"
+#persist_path = r"D:\Aruna\TU Clausthal\Summer Semester 2026\9_From Transformers to LLMs - Foundations of Generative AI\Project - Agent based DSGVO Assistance\ChromaDB"
+# Get the directory where this 'main.py' file is located
+base_dir = Path(__file__).parent 
 
+# Construct the path to the ChromaDB folder dynamically
+persist_path = str(base_dir / ".." / "ChromaDB")
 # --------------------------------------------------
 # VECTOR DB
 # --------------------------------------------------

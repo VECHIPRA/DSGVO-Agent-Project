@@ -3,15 +3,18 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_core.documents import Document
 import os
 import re
+from pathlib import Path
 
 # --------------------------------------------------
 # PATHS
 # --------------------------------------------------
 
-data_path = r"D:\Aruna\TU Clausthal\Summer Semester 2026\9_From Transformers to LLMs - Foundations of Generative AI\Project - Agent based DSGVO Assistance\DataSource"
+#data_path = r"D:\Aruna\TU Clausthal\Summer Semester 2026\9_From Transformers to LLMs - Foundations of Generative AI\Project - Agent based DSGVO Assistance\DataSource"
 
-persist_path = r"D:\Aruna\TU Clausthal\Summer Semester 2026\9_From Transformers to LLMs - Foundations of Generative AI\Project - Agent based DSGVO Assistance\ChromaDB"
-
+#persist_path = r"D:\Aruna\TU Clausthal\Summer Semester 2026\9_From Transformers to LLMs - Foundations of Generative AI\Project - Agent based DSGVO Assistance\ChromaDB"
+base_dir = Path(__file__).parent  # This is the 'Backend' folder
+data_path = str(base_dir / ".." / "DataSource")       # Goes up one folder, then into 'DataSource'
+persist_path = str(base_dir / ".." / "ChromaDB")      # Goes up one folder, then into 'ChromaDB'
 # --------------------------------------------------
 # LOAD DOCUMENTS
 # --------------------------------------------------
@@ -92,4 +95,4 @@ vectorstore = Chroma.from_documents(
     collection_name="langchain"
 )
 
-print("✅ ChromaDB created successfully")
+print("ChromaDB created successfully")
