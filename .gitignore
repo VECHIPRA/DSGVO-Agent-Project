@@ -1,6 +1,8 @@
 ChromaDB/
 __pycache__/
 *.pyc
+.env
 *.docx
 *.pdf
 readme1.txt
+
